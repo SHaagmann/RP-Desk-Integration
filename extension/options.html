@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>RP Desk verbinden</title>
+<style>
+body{background:#151619;color:#fff;font:14px/1.45 system-ui;width:284px;margin:20px}
+h1{font-size:21px;margin:6px 0} p{color:#c3c4c9}
+output{color:#ff8588}button{background:#35363c;color:#fff;border:0;border-radius:6px;width:100%;margin:4px 0;padding:10px;font:inherit;cursor:pointer}
+#pages{background:#bd293b;font-weight:600}button:hover{filter:brightness(1.2)}
+</style>
+</head>
+<body>
+<h1>RP Desk verbinden</h1>
+<output id="state" aria-live="polite"></output>
+<p>Aktiviere Stream Deck in den Tool-Einstellungen und wähle den aktuellen Tab aus.</p>
+<button id="pages">GitHub Pages verbinden</button>
+<button id="local">localhost:4173 verbinden</button>
+<button id="disconnect">Verbindung trennen</button>
+<script src="protocol.js"></script><script src="options.js"></script>
+</body></html>

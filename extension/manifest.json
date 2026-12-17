@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "RP Desk · Stream Deck",
+  "version": "0.1.0.1",
+  "version_name": "0.1.0-beta.1",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA08HDT/C3/UQjB4o9Za1aDc8jbA0jVtj2hEYDQ+97JtkYtDPpy7M6zOnpigECKHPSiPsnXi3QxaEQj3DxJTRVZDOX2ccTUBSZAUozC0Ndqyr2G1ZDNPFO6TuPAtuIwXk0n9PRxTO5jNsJMnDglVqfhkohOJ4QCbFt1PBtzfTx4MHNhBValp0+LI7LkJ4YPN8BO2NUy4MpL2B8CFZDwu+VPVNarsmWeW2jHFaJZcOsyprNRyytvRqeA83kkEMTaAS4KHWgsDmAUdTZkyzO6aQzAQo88qjMQPmeYCSKlHJKEHMe6v2gvvgg3HPy0ISPBvUVnCEUp0VSINCv8D5cllFHQQIDAQAB",
+  "description": "Verbindet genau den ausgewählten RP-Desk-Tab mit deinem lokalen Stream Deck.",
+  "permissions": ["scripting", "nativeMessaging", "storage"],
+  "optional_host_permissions": ["https://shaagmann.github.io/*", "http://localhost/*"],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "action": {
+    "default_popup": "options.html",
+    "default_title": "RP Desk verbinden"
+  }
+}
