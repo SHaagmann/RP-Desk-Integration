@@ -1,0 +1,32 @@
+{
+  "name": "rp-desk-integration",
+  "version": "0.1.0-beta.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "lint": "biome check src scripts extension tests rphub/js rphub/tests com.shaagmann.rp-desk.sdPlugin/ui",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --dir tests",
+    "build": "npm run typecheck && node scripts/build.mjs",
+    "validate": "streamdeck validate --no-update-check com.shaagmann.rp-desk.sdPlugin",
+    "pack": "npm run build && streamdeck pack --no-update-check --force --output dist com.shaagmann.rp-desk.sdPlugin",
+    "host": "dotnet publish native/RPDeskHost -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o dist/host",
+    "test:sdk": "node scripts/test-sdk.mjs",
+    "package": "npm run pack && npm run host && node scripts/package.mjs"
+  },
+  "dependencies": {
+    "@elgato/streamdeck": "3.0.8"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@elgato/cli": "1.10.7",
+    "@types/node": "24.19.5",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "ws": "8.23.3"
+  }
+}

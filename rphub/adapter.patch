@@ -1,0 +1,160 @@
+diff --git a/app.js b/app.js
+index 7296352..e7cc77a 100644
+--- a/app.js
++++ b/app.js
+@@ -42,6 +42,7 @@ function render(){
+  $('#content').innerHTML=(pages[ui.page]||pageDashboard)();
+  if(editing && $('.desk-edit'))$('.desk-edit').open=true;
+  layoutBoardImages();window.RPDeskPages.map?.afterRender();
++ window.RPDeskIntegration?.rendered();
+ }
+ function renderGlobalSearch(){
+  const dialog=$('#global-search-dialog'),input=$('[data-global-search]',dialog),results=$('#global-search-results');
+@@ -904,6 +905,11 @@ $('#image-viewer-stage').addEventListener('pointermove',e=>{
+  else if(viewerPanStart&&(ui.viewerZoom||1)>1){ui.viewerX=e.clientX-viewerPanStart.x;ui.viewerY=e.clientY-viewerPanStart.y;updateImageViewer();e.preventDefault()}
+ });
+ for(const eventName of ['pointerup','pointercancel'])$('#image-viewer-stage').addEventListener(eventName,e=>{viewerPointers.delete(e.pointerId);if(viewerPointers.size<2)viewerPinchStart=0;if(!viewerPointers.size)viewerPanStart=null});
++window.RPDeskIntegration?.register({
++ setPage,openEntity,render,leaseCalc,
++ switchCharacter(id){changeCharacter(id);render()},
++ quickNote(){$('#quick-open').click()}
++});
+ persist();render();
+ if(navigator.serviceWorker&&location.protocol!=='file:'&&window.isSecureContext!==false){
+  navigator.serviceWorker.register('./sw.js').then(registration=>{
+diff --git a/index.html b/index.html
+index e9b5ea5..8c11c47 100644
+--- a/index.html
++++ b/index.html
+@@ -12,23 +12,25 @@
+   <script>
+     try { if (localStorage.getItem('rp-desk-night') === '1') document.documentElement.classList.add('night'); } catch {}
+   </script>
+-  <link rel="stylesheet" href="styles.css?v=2.7" />
+-  <script src="js/core.js?v=2.7" defer></script>
+-  <script src="js/pages/dashboard.js?v=2.7" defer></script>
+-  <script src="js/pages/changelog.js?v=2.7" defer></script>
+-  <script src="js/pages/investigations.js?v=2.7" defer></script>
+-  <script src="js/pages/workspace.js?v=2.7" defer></script>
+-  <script src="js/pages/leisure.js?v=2.7" defer></script>
+-  <script src="js/pages/records.js?v=2.7" defer></script>
+-  <script src="js/pages/summons.js?v=2.7" defer></script>
+-  <script src="js/pages/map-engine.js?v=2.7" defer></script>
+-  <script src="js/quick.js?v=2.7" defer></script>
+-  <script src="js/pages/addresses.js?v=2.7" defer></script>
+-  <script src="js/pages/map.js?v=2.7" defer></script>
+-  <script src="js/statev-api.js?v=2.7" defer></script>
+-  <script src="js/pages/statev-planning.js?v=2.7" defer></script>
+-  <script src="js/pages/statev.js?v=2.7" defer></script>
+-  <script src="app.js?v=2.7" defer></script>
++  <link rel="stylesheet" href="styles.css?v=2.8" />
++  <script src="js/core.js?v=2.8" defer></script>
++  <script src="js/pages/dashboard.js?v=2.8" defer></script>
++  <script src="js/pages/changelog.js?v=2.8" defer></script>
++  <script src="js/pages/investigations.js?v=2.8" defer></script>
++  <script src="js/pages/workspace.js?v=2.8" defer></script>
++  <script src="js/pages/leisure.js?v=2.8" defer></script>
++  <script src="js/pages/records.js?v=2.8" defer></script>
++  <script src="js/pages/summons.js?v=2.8" defer></script>
++  <script src="js/pages/map-engine.js?v=2.8" defer></script>
++  <script src="js/quick.js?v=2.8" defer></script>
++  <script src="js/pages/addresses.js?v=2.8" defer></script>
++  <script src="js/pages/map.js?v=2.8" defer></script>
++  <script src="js/statev-api.js?v=2.8" defer></script>
++  <script src="js/pages/statev-planning.js?v=2.8" defer></script>
++  <script src="js/pages/statev.js?v=2.8" defer></script>
++  <script src="js/desk-protocol.js?v=2.8" defer></script>
++  <script src="js/integration.js?v=2.8" defer></script>
++  <script src="app.js?v=2.8" defer></script>
+ </head>
+ <body>
+   <dialog class="global-search-dialog" id="quick-tools" aria-label="Schnellwerkzeuge">
+diff --git a/js/core.js b/js/core.js
+index 8797102..198fdab 100644
+--- a/js/core.js
++++ b/js/core.js
+@@ -402,6 +402,7 @@ function storageStatus(message='',pending=false){
+ }
+ function markStale(){
+  stale=true;
++ window.RPDeskIntegration?.changed();
+  storageStatus('In einem anderen Tab wurden Daten geändert. Speichern ist hier pausiert. Sichere eigene Änderungen per Backup und lade diesen Tab neu.');
+ }
+ window.addEventListener?.('storage',event=>{
+@@ -452,6 +453,7 @@ function writeSnapshot(data){
+  }
+  if(lastStored!==serialized)localStorage.setItem(STORAGE_KEY,serialized);
+  lastStored=serialized;
++ window.RPDeskIntegration?.changed();
+  unsaved=false;
+  storageStatus();
+ }
+@@ -627,5 +629,32 @@ async function replaceData(data){
+   return db;
+  });
+ }
+-return {CATEGORIES,TITLES,ROLE_PRESETS,roleTools,ICONS,ico,$,esc,id,today,datetimeLocal,formatDate,fmtMoney,empty,field,textareaField,btn,head,uid,THEME_PRESETS,toggleNight,hexToRgb,rgbToHex,mixColors,applyTheme,compressImage,defaultSnippetsForChar,defaultData,SCHEMA_VERSION,ENTITY_TYPES,REQUIRED_COLLECTIONS,OPTIONAL_COLLECTIONS,validImport,normalizeData,load,db,ui,persist,scheduleSave,flushSave,toast,char,toolVisible,scoped,collectionItem,entity,entityForLegacy,entityFields,entityLabel,entityDescription,visibleEntity,createEntity,updateEntity,linkEntities,unlinkRelationship,relatedEntities,searchEntities,sel,layoutBoardImages,openImageViewer,updateImageViewer,changeImageZoom,copyText,fallbackCopy,download,dataField,status,val,headlinePanel,listPane,renderDateTimeMeta,badge,replaceData};
++// No access to raw storage from the integration transport.
++function integrationProblem(){
++ if(stale)return 'conflict';
++ if(persistenceBlocked||unsaved)return 'save_failed';
++ if(saveTimer!==null||pendingWrites)return 'conflict';
++ return null;
++}
++async function saveMarker(title,guard){
++ if(integrationProblem())return integrationProblem();
++ try{
++  return await withStorageLock(()=>{
++   if(pendingWrites!==1||saveTimer!==null||stale||unsaved||persistenceBlocked)return 'conflict';
++   const denied=guard();
++   if(denied)return denied;
++   const event={id:uid('event'),charId:char().id,title,at:datetimeLocal(),category:'Einsatz',caseNumber:'',details:''};
++   if(db.timeline.some(item=>item.id===event.id))return 'conflict';
++   // Keep the live collections untouched until the storage write succeeds.
++   const next={...db,timeline:[...db.timeline,event],entities:structuredClone(db.entities)};
++   syncLegacyEntities(next);
++   writeSnapshot(next);
++   db.timeline=next.timeline;
++   db.entities=next.entities;
++   db.relationships=next.relationships;
++   return null;
++  });
++ }catch{return stale?'conflict':'save_failed'}
++}
++return {integrationProblem,saveMarker,CATEGORIES,TITLES,ROLE_PRESETS,roleTools,ICONS,ico,$,esc,id,today,datetimeLocal,formatDate,fmtMoney,empty,field,textareaField,btn,head,uid,THEME_PRESETS,toggleNight,hexToRgb,rgbToHex,mixColors,applyTheme,compressImage,defaultSnippetsForChar,defaultData,SCHEMA_VERSION,ENTITY_TYPES,REQUIRED_COLLECTIONS,OPTIONAL_COLLECTIONS,validImport,normalizeData,load,db,ui,persist,scheduleSave,flushSave,toast,char,toolVisible,scoped,collectionItem,entity,entityForLegacy,entityFields,entityLabel,entityDescription,visibleEntity,createEntity,updateEntity,linkEntities,unlinkRelationship,relatedEntities,searchEntities,sel,layoutBoardImages,openImageViewer,updateImageViewer,changeImageZoom,copyText,fallbackCopy,download,dataField,status,val,headlinePanel,listPane,renderDateTimeMeta,badge,replaceData};
+ })();
+diff --git a/js/pages/changelog.js b/js/pages/changelog.js
+index e3f9a9e..eae50b5 100644
+--- a/js/pages/changelog.js
++++ b/js/pages/changelog.js
+@@ -2,8 +2,9 @@ window.RPDeskPages = window.RPDeskPages || {};
+ window.RPDeskPages.changelog = (() => {
+ 'use strict';
+ const {head,esc,formatDate,badge} = window.RPDesk;
+-const APP_VERSION = '2.7';
++const APP_VERSION = '2.8';
+ const CHANGELOG = [
++ {version:"2.8",date:"2026-12-17",type:"minor",changes:["Optionale Stream-Deck-Anbindung mit Freigabe je Tab, Charakter und Modul."]},
+  {version:"2.7",date:"2026-12-17",type:"minor",changes:["StateV für eigene Firmen und Immobilien mit Lagerplanung, Einkaufsliste und Produktionsrezepten", "Eigene Rezepte ohne Premium, optionale StateV-Rezepte und bestätigte Kartenpositionen pro Charakter", "Karte mit direkter Bildskalierung und bis zu 12-fachem Standardzoom. Beim Verschieben und Zoomen entfallen die Speichermeldungen."]},
+  {version:"2.6",date:"2026-12-17",type:"minor",changes:["Schnellnotiz und Taschenrechner über das Stiftsymbol oder Alt+N", "RP-Karte unter Werkzeuge mit PLZ- und Straßensuche sowie GTA-Standardkalibrierung", "Eigene Marker-Kategorien und temporäre Marker", "Zentrierte Pfeile in der Navigation"]},
+  {version:"2.5",date:"2026-12-17",type:"minor",changes:["Nachtmodus mit Vinewood-Panorama und roter Akzentfarbe", "Geschützte Backup-Übernahme und Warnung bei Änderungen in anderen Tabs", "Korrigierte Charakterauswahl und Leasing-Treffer in der Suche"]},
+diff --git a/sw.js b/sw.js
+index 4246c2f..ac30c35 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,5 +1,5 @@
+ 'use strict';
+-const CACHE_NAME = 'rp-desk-static-v2.7-statev';
++const CACHE_NAME = 'rp-desk-static-v2.8-stream-deck';
+ const SHELL_FILES = [
+   './',
+   './index.html',
+@@ -7,6 +7,8 @@ const SHELL_FILES = [
+   './assets/coast.webp',
+   './assets/vinewood.webp',
+   './js/pages/summons.js',
++  './js/desk-protocol.js',
++  './js/integration.js',
+   './app.js',
+   './js/statev-api.js',
+   './js/pages/statev-planning.js',
