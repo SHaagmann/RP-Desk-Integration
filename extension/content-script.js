@@ -31,6 +31,7 @@
     if (!chrome.runtime.id || !wire.siteOf(location.href)) return close();
     port = chrome.runtime.connect({ name: "desk-v1" });
     port.onMessage.addListener((message) => {
+      if (!wire.siteOf(location.href)) return close();
       if (!wire.toPage(message)) return;
       window.postMessage({ channel, direction: "toDesk", message }, location.origin);
       if (message.signal === "detach") return close();
@@ -41,6 +42,7 @@
     });
     port.onDisconnect.addListener(() => {
       void chrome.runtime.lastError;
+      window.postMessage({ channel, direction: "toDesk", message: { signal: "pause" } }, location.origin);
       port = null;
       if (globalThis.deskConnected) retry = setTimeout(connect, 2500);
     });

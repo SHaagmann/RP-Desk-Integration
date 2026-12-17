@@ -35,7 +35,10 @@ export class PipeClient {
   private delay = 1000;
   private send(value: Outgoing) {
     const pipe = this.child?.stdin;
-    if (!pipe?.writable || pipe.writableNeedDrain) return false;
+    if (!pipe?.writable || pipe.writableNeedDrain) {
+      this.child?.kill();
+      return false;
+    }
     pipe.write(frame(value));
     return true;
   }
@@ -55,6 +58,7 @@ export class PipeClient {
       signal: this.abort.signal,
     });
     this.child = child;
+    this.store.disconnected();
     const decoder = new Decoder();
     child.on("error", () => child.kill());
     child.stdin.on("error", () => child.kill());

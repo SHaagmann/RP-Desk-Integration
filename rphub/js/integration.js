@@ -163,9 +163,12 @@
         actions.quickNote();
         break;
       case "addTimelineEvent": {
-        const error = await saveMarker(payload.label.trim(), () => guard(r));
+        const expires = Date.now() + 4500;
+        const error = await saveMarker(payload.label.trim(), () =>
+          Date.now() >= expires ? "conflict" : guard(r),
+        );
         if (error) return error;
-        if (ui.page === "timeline") actions.render();
+        if (ui.page === "timeline" || ui.page === "dashboard") actions.render();
         break;
       }
       case "getTemplate": {
@@ -190,6 +193,11 @@
     )
       return;
     const r = data.message;
+    if (r.signal === "pause") {
+      connected = false;
+      changed();
+      return;
+    }
     if (r.signal === "detach") {
       stop();
       return;
@@ -199,7 +207,7 @@
       publish();
       return;
     }
-    if (!connected) return;
+    if (!connected || !wire.siteOf(location.href)) return;
     const respond = (error) =>
       post({
         requestId: r.requestId,

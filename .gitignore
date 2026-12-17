@@ -5,3 +5,4 @@ dist/
 *.streamDeckPlugin
 *.user
 coverage/
+**/logs/

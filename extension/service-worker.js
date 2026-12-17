@@ -28,7 +28,7 @@ function connect() {
   host = native;
   status("Warte auf Stream Deck");
   native.onMessage.addListener((message) => {
-    if (host !== native || !wire.toPage(message) || message.signal === "detach") return;
+    if (host !== native || !wire.toPage(message) || ["detach", "pause"].includes(message.signal)) return;
     delay = 1000;
     tab?.postMessage(message);
   });
@@ -36,6 +36,7 @@ function connect() {
     void chrome.runtime.lastError;
     if (host !== native) return;
     host = null;
+    tab?.postMessage({ signal: "pause" });
     status("Host und Kopplung prüfen");
     retry = setTimeout(connect, delay);
     delay = Math.min(10000, delay * 2);

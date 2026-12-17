@@ -20,6 +20,7 @@ export class SnapshotStore {
   snapshot?: Snapshot;
   private pending?: Flight;
   private received = 0;
+  private opened = 0;
   private pingAt = 0;
   private connected = false;
   private minRevision = 0;
@@ -30,6 +31,7 @@ export class SnapshotStore {
 
   ready() {
     this.connected = true;
+    this.opened = this.now();
     this.status = "loading";
     this.pingAt = 0;
     this.tick();
@@ -84,6 +86,7 @@ export class SnapshotStore {
       this.status = "uncertain";
       this.pingAt = 0;
     }
+    if (!this.snapshot && this.status === "loading" && time - this.opened >= 15000) this.status = "offline";
     if (this.snapshot && time - this.received >= 15000) {
       this.status = "stale";
       if (time - this.received >= 30000) {

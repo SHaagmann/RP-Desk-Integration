@@ -162,7 +162,7 @@
     return c.hole === null || (m.includes("minigolf") && count(c.hole) && c.hole <= 18);
   }
   const signal = (v, allowed) => exact(v, ["signal"]) && allowed.includes(v.signal);
-  const toPage = (v) => request(v) || signal(v, ["ping", "detach"]);
+  const toPage = (v) => request(v) || signal(v, ["ping", "detach", "pause"]);
   const fromPage = (v) =>
     snapshot(v) || ack(v) || signal(v, ["revoked", "conflict", "save_failed", "incompatible"]);
   globalThis.RPDeskWire = Object.freeze({
