@@ -59,7 +59,7 @@ async function tab() {
   });
   vm.runInContext("window=globalThis", c);
   for (const file of ["core", "desk-protocol", "integration"])
-    vm.runInContext(readFileSync("js/" + file + ".js", "utf8"), c);
+    vm.runInContext(readFileSync(`js/${file}.js`, "utf8"), c);
   const api = c.RPDesk,
     adapter = c.RPDeskIntegration;
   const { db, ui } = api;

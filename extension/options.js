@@ -4,7 +4,7 @@ async function show(message) {
 }
 function bind(id, site) {
   document.getElementById(id).onclick = async () => {
-    const origins = [new URL(site).origin.replace(":4173", "") + "/*"];
+    const origins = [`${new URL(site).origin.replace(":4173", "")}/*`];
     if (await chrome.permissions.request({ origins })) await show({ op: "connect", site });
     else output.textContent = "Berechtigung fehlt.";
   };

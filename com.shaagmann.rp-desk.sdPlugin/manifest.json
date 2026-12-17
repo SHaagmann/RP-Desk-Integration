@@ -1,0 +1,330 @@
+{
+  "Name": "RP Desk",
+  "Version": "0.1.0.1",
+  "Author": "SHaagmann",
+  "Actions": [
+    {
+      "Name": "RP Desk öffnen",
+      "UUID": "com.shaagmann.rp-desk.open-desk",
+      "Icon": "imgs/open-desk",
+      "Tooltip": "RP Desk öffnen",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/open-desk-key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Modul öffnen",
+      "UUID": "com.shaagmann.rp-desk.module-shortcut",
+      "Icon": "imgs/module-shortcut",
+      "Tooltip": "Modul öffnen",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/module-shortcut-key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Aktiver Charakter",
+      "UUID": "com.shaagmann.rp-desk.active-character",
+      "Icon": "imgs/active-character",
+      "Tooltip": "Aktiver Charakter",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/active-character-key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Charakter wechseln",
+      "UUID": "com.shaagmann.rp-desk.character-switch",
+      "Icon": "imgs/character-switch",
+      "Tooltip": "Charakter wechseln",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/character-switch-key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Offene Akten",
+      "UUID": "com.shaagmann.rp-desk.open-cases",
+      "Icon": "imgs/open-cases",
+      "Tooltip": "Offene Akten",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/open-cases-key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Akte öffnen",
+      "UUID": "com.shaagmann.rp-desk.case-shortcut",
+      "Icon": "imgs/case-shortcut",
+      "Tooltip": "Akte öffnen",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/case-shortcut-key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Offene Aufgaben",
+      "UUID": "com.shaagmann.rp-desk.task-counter",
+      "Icon": "imgs/task-counter",
+      "Tooltip": "Offene Aufgaben",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/task-counter-key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Nächste Frist",
+      "UUID": "com.shaagmann.rp-desk.next-deadline",
+      "Icon": "imgs/next-deadline",
+      "Tooltip": "Nächste Frist",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/next-deadline-key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Zeitmarke",
+      "UUID": "com.shaagmann.rp-desk.timeline-marker",
+      "Icon": "imgs/timeline-marker",
+      "Tooltip": "Zeitmarke",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/timeline-marker-key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Schnellnotiz",
+      "UUID": "com.shaagmann.rp-desk.quick-note",
+      "Icon": "imgs/quick-note",
+      "Tooltip": "Schnellnotiz",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/quick-note-key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Vorlage kopieren",
+      "UUID": "com.shaagmann.rp-desk.template-copy",
+      "Icon": "imgs/template-copy",
+      "Tooltip": "Vorlage kopieren",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/template-copy-key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Verbindung",
+      "UUID": "com.shaagmann.rp-desk.bridge-status",
+      "Icon": "imgs/bridge-status",
+      "Tooltip": "Verbindung",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/bridge-status-key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Dienstzeit",
+      "UUID": "com.shaagmann.rp-desk.duty-timer",
+      "Icon": "imgs/duty-timer",
+      "Tooltip": "Dienstzeit",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/duty-timer-key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Nächste Rate",
+      "UUID": "com.shaagmann.rp-desk.lease-summary",
+      "Icon": "imgs/lease-summary",
+      "Tooltip": "Nächste Rate",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/lease-summary-key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Lagerbestand",
+      "UUID": "com.shaagmann.rp-desk.inventory-count",
+      "Icon": "imgs/inventory-count",
+      "Tooltip": "Lagerbestand",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/inventory-count-key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "SupportedInMultiActions": false
+    },
+    {
+      "Name": "Minigolf",
+      "UUID": "com.shaagmann.rp-desk.minigolf",
+      "Icon": "imgs/minigolf",
+      "Tooltip": "Minigolf",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/minigolf-key",
+          "TitleAlignment": "middle",
+          "FontSize": 11,
+          "FontStyle": "Bold"
+        }
+      ],
+      "SupportedInMultiActions": false
+    }
+  ],
+  "Category": "RP Desk",
+  "CategoryIcon": "imgs/category",
+  "CodePath": "bin/plugin.js",
+  "Description": "Steuere deine lokale RP-Desk-Toolbox über Stream Deck.",
+  "Icon": "imgs/logo",
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "11"
+    }
+  ],
+  "Nodejs": {
+    "Version": "24"
+  },
+  "UUID": "com.shaagmann.rp-desk"
+}

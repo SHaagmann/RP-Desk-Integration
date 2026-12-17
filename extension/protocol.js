@@ -26,7 +26,7 @@
       const url = new URL(input);
       if (url.username || url.password) return;
       return sites.find(
-        (site) => url.origin + url.pathname === site || url.origin + url.pathname === site + "index.html",
+        (site) => url.origin + url.pathname === site || url.origin + url.pathname === `${site}index.html`,
       );
     } catch {
       return;

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RP Desk</title>
+<link rel="stylesheet" href="inspector.css">
+</head>
+<body>
+<header>
+ <img src="../imgs/logo.png" width="32" height="32" alt="">
+ <div><h1>RP Desk</h1><output aria-live="polite" id="status">Verbindung wird geprüft …</output></div>
+ <button type="button" id="refresh" title="Auswahl aktualisieren" aria-label="Auswahl aktualisieren">↻</button>
+</header>
+<form id="settings">
+<label hidden>Charakter<select id="binding"></select></label>
+<label hidden>Wechsel zu<select id="target"></select></label>
+<label hidden>Modul<select id="moduleId"></select></label>
+<label hidden><span id="entityLabel">Eintrag</span><input id="entityId" maxlength="128" list="items" placeholder="ID wählen oder eingeben"><datalist id="items"></datalist></label>
+<label hidden>Zeitmarke<input id="label" maxlength="120" placeholder="Bezeichnung eingeben"></label>
+<label hidden>Tastentitel<input id="alias" maxlength="10" placeholder="Optional"></label>
+<label hidden>Startseite<select id="site"></select></label>
+</form>
+<p id="info"></p>
+<details><summary>Hilfe zur Verbindung</summary>
+<p>Windows-Host installieren. In RP Desk unter Tool-Einstellungen den aktiven Charakter und die benötigten Module freigeben. Dann im Erweiterungsmenü den aktuellen Tab verbinden.</p>
+<p>Bei Konflikten Eingaben sichern und den Tab neu laden. Bei unklarer Antwort zuerst die Timeline prüfen.</p>
+</details>
+<script src="inspector.js"></script>
+</body></html>
