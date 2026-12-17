@@ -1,0 +1,7 @@
+node_modules/
+dist/
+**/bin/
+**/obj/
+*.streamDeckPlugin
+*.user
+coverage/
