@@ -14,7 +14,7 @@ internal static class PipeTransport
         if (plugin)
         {
             var server = new NamedPipeServerStream(name, PipeDirection.InOut, 1, PipeTransmissionMode.Byte,
-                flags | PipeOptions.FirstPipeInstance);
+                flags | PipeOptions.FirstPipeInstance, 65536, 65536);
             await server.WaitForConnectionAsync(token);
             return server;
         }
@@ -27,12 +27,16 @@ internal static class PipeTransport
     internal static async Task Authenticate(Stream pipe, byte[] key, bool plugin, CancellationToken token)
     {
         byte[] own = RandomNumberGenerator.GetBytes(32), peer = new byte[32];
-        await pipe.WriteAsync(own, token);
+        // Unbuffered Windows pipes may wait for a reader before completing a write.
+        if (plugin) await pipe.WriteAsync(own, token);
         await pipe.ReadExactlyAsync(peer, token);
+        if (!plugin) await pipe.WriteAsync(own, token);
         byte[] proof = HMACSHA256.HashData(key.AsSpan(), [(byte)(plugin ? 1 : 2), ..own, ..peer]);
-        await pipe.WriteAsync(proof, token);
+        if (!plugin) await pipe.WriteAsync(proof, token);
         byte[] expected = HMACSHA256.HashData(key.AsSpan(), [(byte)(plugin ? 2 : 1), ..peer, ..own]);
-        await pipe.ReadExactlyAsync(proof, token);
-        if (!CryptographicOperations.FixedTimeEquals(proof, expected)) throw new UnauthorizedAccessException();
+        byte[] response = new byte[32];
+        await pipe.ReadExactlyAsync(response, token);
+        if (plugin) await pipe.WriteAsync(proof, token);
+        if (!CryptographicOperations.FixedTimeEquals(response, expected)) throw new UnauthorizedAccessException();
     }
 }

@@ -13,14 +13,14 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
       - run: npm ci --no-fund --no-audit
@@ -31,7 +31,7 @@ jobs:
       - run: npm run validate
       - run: npm run test:sdk
       - run: node scripts/test-windows.mjs
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           repository: SHaagmann/RPHub
           ref: 60e2ca64c41b61b518e15d434d9cc22e9ef3c4fa

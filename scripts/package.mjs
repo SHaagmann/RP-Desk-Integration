@@ -22,7 +22,9 @@ const packages =
     .replace(/^[^:]+: /, "");
 const dir = join(packages, "microsoft.netcore.app.runtime.win-x64", sdk.split(" ")[1]);
 for (const name of ["LICENSE.TXT", "THIRD-PARTY-NOTICES.TXT"]) {
-  const source = join(dir, name);
+  const runtime = sdk.match(/\[(.*)\]/)?.[1];
+  const bundled = join(runtime, "..", "..", name === "LICENSE.TXT" ? "LICENSE.txt" : "ThirdPartyNotices.txt");
+  const source = existsSync(join(dir, name)) ? join(dir, name) : bundled;
   if (!existsSync(source)) throw Error(`Missing notice: ${source}`);
   copyFileSync(source, join(out, "host", name));
 }
