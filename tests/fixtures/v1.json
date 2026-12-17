@@ -1,0 +1,5 @@
+{
+ "snapshot":{"protocol":1,"instanceId":"tab-1","revision":4,"observedAt":"2026-12-17T15:00:00.000Z","characters":[{"id":"ryo","name":"Ryo"},{"id":"aj","name":"AJ"}],"activeCharacterId":"ryo","visibleModules":["cases","tasks","timeline","characters","deadlines"],"summary":{"openCases":1,"openTasks":0,"nextDeadline":{"id":"d1","dueAt":"2026-12-17T16:00:00.000Z"}}},
+ "request":{"protocol":1,"requestId":"m1","instanceId":"tab-1","expectedRevision":4,"characterId":"ryo","command":"addTimelineEvent","payload":{"label":"Dienstbeginn"}},
+ "ack":{"requestId":"m1","ok":true,"revision":5}
+}
