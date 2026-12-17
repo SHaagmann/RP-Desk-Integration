@@ -124,11 +124,22 @@ streamDeck.ui.onSendToPlugin(async (ev) => {
     await streamDeck.settings.setGlobalSettings({ site: payload.site });
   } else if (payload.op !== "inspect") return;
   const globals = await streamDeck.settings.getGlobalSettings();
+  inspectorSite = wire.siteOf(globals.site) ?? wire.sites[0] ?? "";
+  await updateInspector(true);
+});
+let inspectorSite = "";
+let inspectorState = "";
+async function updateInspector(force = false) {
+  const action = streamDeck.ui.action;
+  if (!action || !inspectorSite) return;
   const data = store.active;
+  const signature = [action.id, store.status, data?.instanceId, data?.revision].join("/");
+  if (!force && signature === inspectorState) return;
+  inspectorState = signature;
   await streamDeck.ui.sendToPropertyInspector({
     status: labels[store.status],
     instance: data?.instanceId.slice(0, 8) ?? "",
-    site: wire.siteOf(globals.site) ?? wire.sites[0] ?? "",
+    site: inspectorSite,
     sites: wire.sites,
     characters: data?.characters ?? [],
     active: data?.activeCharacterId ?? null,
@@ -137,9 +148,12 @@ streamDeck.ui.onSendToPlugin(async (ev) => {
     snippets: data?.choices?.snippets ?? [],
     inventory: data?.choices?.inventory.map((i) => i.id) ?? [],
   });
-});
+}
 const scheduler = setInterval(() => {
   bridge.tick();
+  void updateInspector().catch(() => {
+    inspectorState = "";
+  });
   render();
 }, 250);
 function shutdown() {

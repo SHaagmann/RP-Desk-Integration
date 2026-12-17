@@ -25,7 +25,7 @@
     modules.clear();
     clearTimeout(timer);
     const indicator = document.querySelector("#desk-stop");
-    if (indicator) indicator.hidden = true;
+    if (indicator) indicator.style.display = "none";
   }
   function allowed(key) {
     return characters.has(char()?.id) && modules.has(key) && toolVisible(key);
@@ -91,6 +91,7 @@
   }
   function publish() {
     if (!connected) return;
+    if (!wire.siteOf(location.href)) return stop();
     if (!instanceId) return post({ signal: "revoked" });
     const problem = integrationProblem();
     if (problem) return post({ signal: problem });
@@ -235,16 +236,52 @@
   }
   function settings() {
     const panel = document.createElement("section");
-    panel.className = "panel panel-pad";
+    panel.className = "panel panel-pad mb-18";
     const option = (group, id, name, checked) =>
-      `<label class="line-item"><input type="checkbox" name="${group}" value="${esc(id)}" ${checked ? "checked" : ""}> ${esc(name)}</label>`;
-    panel.innerHTML = `<h2>Stream Deck</h2><p class="hint">Nur dieser Tab, bis zum Trennen oder Neuladen. Freigegebene Namen, IDs und Zähler werden lokal übermittelt. Nur sichtbare Tools sind verfügbar.</p>
-   <form id="desk-permissions">
-   <fieldset><legend>Charaktere</legend>${db.characters.map((c) => option("profiles", c.id, c.name, characters.has(c.id))).join("")}</fieldset>
-   <details><summary>Module auswählen</summary>${wire.modules.map((k) => option("modules", k, TITLES[k], modules.has(k))).join("")}</details>
-   <button class="button" type="submit">${instanceId ? "Freigabe ersetzen" : "Stream Deck Integration aktivieren"}</button>
-   <output></output></form>`;
-    document.querySelector("#content").prepend(panel);
+      `<label class="tool-setting"><input type="checkbox" name="${group}" value="${esc(id)}" ${checked ? "checked" : ""}> ${esc(name)}</label>`;
+    panel.innerHTML = `<h2>Stream Deck</h2>
+      <p class="hint">Nur dieser Tab, bis zum Trennen oder Neuladen. Freigegebene Namen, IDs und Zähler werden lokal übermittelt. Nur sichtbare Tools sind verfügbar.</p>
+      <form id="desk-permissions">
+        <div class="section-caption">Charaktere</div>
+        <div class="tool-settings">${db.characters.map((c) => option("profiles", c.id, c.name, characters.has(c.id))).join("")}</div>
+        <hr class="section-separator">
+        <details class="mb-18"><summary>Module auswählen</summary>
+          <div class="tool-settings" style="margin-top:14px">${wire.modules.map((k) => option("modules", k, TITLES[k], modules.has(k))).join("")}</div>
+        </details>
+        <div class="form-actions"><button class="button" type="submit">${instanceId ? "Freigabe ersetzen" : "Stream Deck Integration aktivieren"}</button>
+        <output class="hint"></output></div>
+      </form>
+      <details id="desk-ids" class="mt-12"><summary>IDs für die Tastenbelegung nachschlagen</summary><div></div></details>`;
+    const content = document.querySelector("#content");
+    content.prepend(panel);
+    const lookup = panel.querySelector("#desk-ids");
+    lookup.addEventListener("toggle", () => {
+      const rows = lookup.querySelector("div");
+      rows.replaceChildren();
+      if (!lookup.open) return;
+      const records = [
+        ...(toolVisible("cases")
+          ? db.entities
+              .filter((e) => e.type === "case" && e.charId === char()?.id)
+              .map((e) => [e.id, e.fields.caseNumber || e.fields.title])
+          : []),
+        ...(toolVisible("snippets") ? scoped("snippets").map((s) => [s.id, s.title]) : []),
+        ...(toolVisible("inventory") ? scoped("inventory").map((i) => [i.id, i.name]) : []),
+      ];
+      for (const [id, name] of records) {
+        const row = document.createElement("label");
+        row.className = "line-item";
+        row.textContent = name;
+        const field = document.createElement("input");
+        field.readOnly = true;
+        field.className = "control";
+        field.value = id;
+        field.addEventListener("focus", () => field.select());
+        row.append(field);
+        rows.append(row);
+      }
+      if (!records.length) rows.textContent = "Keine sichtbaren Akten, Vorlagen oder Lagerartikel.";
+    });
     const form = panel.querySelector("form");
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -259,7 +296,7 @@
       modules = new Set(tools);
       instanceId = crypto.randomUUID();
       seen.clear();
-      document.querySelector("#desk-stop").hidden = false;
+      document.querySelector("#desk-stop").style.display = "";
       form.querySelector("button").textContent = "Freigabe ersetzen";
       form.querySelector("output").textContent = "Aktiviert. Diesen Tab in der Erweiterung verbinden.";
       changed();
@@ -272,7 +309,7 @@
       const stopButton = document.createElement("button");
       stopButton.id = "desk-stop";
       stopButton.className = "button button-danger";
-      stopButton.hidden = true;
+      stopButton.style.display = "none";
       stopButton.textContent = "Deck trennen";
       stopButton.addEventListener("click", () => {
         stop();
@@ -287,7 +324,7 @@
     },
     rendered() {
       dirty = false;
-      if (ui.page === "settings") settings();
+      if (ui.page === "settings" && char()) settings();
       changed();
     },
     changed,

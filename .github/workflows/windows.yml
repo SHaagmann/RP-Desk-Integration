@@ -12,14 +12,19 @@ jobs:
   integration:
     runs-on: windows-2025
     timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: plugin
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          path: plugin
       - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: plugin/package-lock.json
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
@@ -37,11 +42,11 @@ jobs:
           ref: 60e2ca64c41b61b518e15d434d9cc22e9ef3c4fa
           path: rp-check
           persist-credentials: false
-      - run: node scripts/apply-rphub.mjs rp-check
+      - run: node scripts/apply-rphub.mjs ../rp-check
       - run: node --test
         working-directory: rp-check
       - uses: actions/upload-artifact@v4
         with:
           name: RP-Desk-0.1.0-beta.1-win-x64
-          path: dist/RP-Desk/
+          path: plugin/dist/RP-Desk/
           if-no-files-found: error
